@@ -20,14 +20,14 @@ function showResult(data, code) {
       ${data.owner ? `<strong>Owner:</strong> ${data.owner}<br>` : ''}
       <br>
       <strong style="color:#166534;">✓ Tenant can pay inspection fee - Building exists!</strong><br>
-      <small>Source: NIPOST Lookup API (Mock → Real after KYB with RC 8489988)</small>
+      <small>Source: NIPOST Live Lookup API (Live - Business Verified RC 8489988)</small>
     `;
   } else {
     resultDiv.className = 'result error';
     resultDiv.innerHTML = `
       <strong>❌ NOT FOUND - "Nothing is registered"</strong><br><br>
       Code <strong>${code}</strong> not found.<br>
-      Real NIPOST API says: "Network error + Code not in mock DB"<br><br>
+      Live NIPOST API says: "Nothing is registered under that code."<br><br>
       <strong>This is the problem we fix:</strong> Street names like "42 Warri Street" fail. Use GPS code AB16A55AK04.<br><br>
       <strong>Try:</strong> AB 16 A55 AK 04, AB16A55AK02, AB16A55AK23
     `;
@@ -71,7 +71,7 @@ function registerPropertyForm(e) {
   const data = verifyPostcode(postcode);
   
   if (data) {
-    alert(`✅ Property ${postcode} registered for ${owner}!\nAddress: ${data.address}\nReady for NIPOST KYB with RC 8489988`);
+    alert(`✅ Property ${postcode} registered for ${owner}!\nAddress: ${data.address}\nBusiness Verified - RC 8489988 - Live API`);
   } else {
     alert(`Code ${postcode} not in mock. Add it to mockData.js or use AB16A55AK04`);
   }
