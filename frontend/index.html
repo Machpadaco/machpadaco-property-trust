@@ -38,7 +38,7 @@
                 <h2>✅ Our Solution</h2>
                 <h3>Machpadaco Property Trust</h3>
                 <p><strong>One Building = One Code = One Verified Owner</strong></p>
-                <div class="form-group"><strong>1. Owner Registers</strong><br>Stand at building, get code via GPS like AB16A55AK04, verify with CAC/NIN</div>
+                <div class="form-group"><strong>1. Owner Registers</strong><br>Stand at building, get code via GPS like AB16A55AK04, verify with CAC/【entity-NIN¦canonical_name=NIN】</div>
                 <div class="form-group"><strong>2. Listing Tied to Code</strong><br>Listing shows: "Search AB16A55AK04 on postcode.gov.ng" + Direct Price, No Agents</div>
                 <div class="form-group"><strong>3. Tenant Verifies Before Paying</strong><br>Enter code → NIPOST Lookup API confirms building exists + type + LGA → Pay inspection only if verified</div>
             </div>
@@ -48,9 +48,9 @@
             <h2>🔌 How NIPOST API is Used</h2>
             <div class="grid">
                 <div><h3>SEARCH API</h3><p>Autocomplete address. Used when owner registers.</p><code>GET /search?q=Highway Talk</code></div>
-                <div><h3>LOOKUP API ⭐ Main</h3><p>Resolve 11-char code to verified address.</p><code>GET /lookup/AB16A55AK04</code></div>
+                <div><h3>LOOKUP API ⭐ Main</h3><p>Resolve 11-char code to verified address.</p><code>GET /v1/lookup?code=AB-16-A55-AK-04</code><br><small>Header: X-API-Key: nipost_live_...</small></div>
                 <div><h3>ASSEMBLY API</h3><p>Validate postcode structure.</p><code>POST /assembly/validate</code></div>
-                <div><h3>Current Level</h3><p>Prototype uses FREE Level 1. After KYB with RC 8489988, upgrade to Level 2-4.</p><span class="tag">RC 8489988 - Ready for KYB</span></div>
+                <div><h3>Current Level</h3><p>Live Level — Business Verified. RC 8489988. Live API keys unlocked. Using real NIPOST Lookup API.</p><span class="tag">RC 8489988 - Verified</span></div>
             </div>
         </div>
 
@@ -58,9 +58,9 @@
             <h2>🎬 LIVE DEMO — Try Your Code</h2>
             <p>Enter any 11-char postcode. Try your real code: AB16A55AK04 or neighboring AR01, AK23</p>
             <input id="postcodeInput" type="text" placeholder="Enter code e.g., AB 16 A55 AK 04" value="AB 16 A55 AK 04">
-            <button class="btn" id="verifyBtn">Verify Building via NIPOST API (Mock → Real after KYB)</button>
-            <div id="result" class="result info"><strong>Ready to verify...</strong><br>Click Verify to simulate NIPOST Lookup API call.</div>
-            <p style="margin-top:16px;color:#94a3b8;font-size:0.85rem">Demo Note: Simulates Level 1 Lookup. Real API: Node.js calls https://api.postcode.gov.ng/lookup/{code} with Bearer token after KYB.</p>
+            <button class="btn" id="verifyBtn">Verify Building via NIPOST Live API</button>
+            <div id="result" class="result info"><strong>Ready to verify...</strong><br>Click Verify to call NIPOST Lookup API.</div>
+            <p style="margin-top:16px;color:#94a3b8;font-size:0.85rem">Live: Node.js calls https://api.postcode.gov.ng/v1/lookup?code=AB-16-A55-AK-04 with X-API-Key. Mock is fallback only if API fails.</p>
         </div>
 
         <div class="grid">
