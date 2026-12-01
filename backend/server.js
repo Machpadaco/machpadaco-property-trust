@@ -10,11 +10,16 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.use('/api', (req, res, next) => {
+  console.log('API ' + req.method + ' ' + req.originalUrl + ' body:', req.body);
+  next();
+});
+
 app.use(express.static(path.join(__dirname, '../frontend')));
 
 mongoose.connect(process.env.MONGO_URI, { dbName: 'property-trust' })
-.then(() => console.log('✅ 【entity-MongoDB¦canonical_name=MongoDB】 Connected: property-trust'))
-.catch(err => console.log('❌ 【entity-MongoDB¦canonical_name=MongoDB】 Error:', err));
+.then(() => console.log('MongoDB Connected: property-trust'))
+.catch(err => console.log('MongoDB Error:', err));
 
 app.use('/api/properties', require('./routes/propertyRoutes'));
 app.use('/api/verify', require('./routes/verificationRoutes'));
@@ -29,6 +34,6 @@ app.use((req, res) => {
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
-  console.log(`🏠 AB 16 A55 AK 04 - RC 8489988`);
+  console.log('Server running on http://localhost:' + PORT);
+  console.log('AB 16 A55 AK 04 - RC 8489988');
 });
