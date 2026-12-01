@@ -12,15 +12,25 @@ const mockDB = {
 
 exports.lookupPostcode = async (code) => {
   const clean = code.replace(/[^A-Z0-9]/gi,'').toUpperCase();
+
+  // Convert AB16A55AK04 -> AB-16-A55-AK-04 for real NIPOST API
+  const dashed = clean.length === 11
+    ? `${clean.slice(0,2)}-${clean.slice(2,4)}-${clean.slice(4,7)}-${clean.slice(7,9)}-${clean.slice(9,11)}`
+    : clean;
+
   // Try real API first if key exists
   try {
     if(process.env.NIPOST_API_KEY && process.env.NIPOST_API_KEY !== 'free_dev_mock_key'){
-      const res = await axios.get(`${process.env.NIPOST_BASE_URL}/lookup/${clean}`, {
-        headers: { Authorization: `Bearer ${process.env.NIPOST_API_KEY}` }
+      const base = (process.env.NIPOST_BASE_URL || 'https://api.postcode.gov.ng').replace(/\/$/, '');
+      const res = await axios.get(`${base}/v1/lookup`, {
+        params: { code: dashed },
+        headers: { 'X-API-Key': process.env.NIPOST_API_KEY }
       });
       return { verified: true, data: res.data, source: 'real' };
     }
-  } catch(e){ console.log("Real API not ready, using mock"); }
+  } catch(e){
+    console.log("Real API failed, using mock:", e.response?.data || e.message);
+  }
 
   if(mockDB[clean]) return { verified: true, data: mockDB[clean], source: 'mock', mock: true };
   return { verified: false, error: "Nothing is registered under that code. Try its postcode instead.", source: 'mock' };
