@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const nipost = require('../services/nipostServer');
+const nipost = require('../services/nipostService');
 
 // POST /api/verify - Verify postcode - { postcode: "AB 16 A55 AK 04" } or { code: "..." }
 router.post('/', async (req, res) => {
